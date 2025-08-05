@@ -5,12 +5,17 @@ window.addEventListener('load', () => {
     fetchNews("Nepal")
 });
 
+const logo = document.querySelector(".logo");
+logo.addEventListener("click", (e) => {
+  e.preventDefault();
+  location.reload();
+});
+
+
 async function fetchNews(query) {
     const res = await fetch(`${url}${query}&apiKey=${apiKey}`);
     const data = await res.json();
     bindData(data.articles);
-    console.log(data);
-
 }
 
 function bindData(articles) {
@@ -41,7 +46,7 @@ function fillDataCard(cardClone, article) {
     newsDescription.innerHTML = article.description;
 
     const date = new Date(article.publishedAt).toLocaleString("en-US", {
-        timeZone: "Asia/Jakarta",
+        timeZone: "Asia/Kathmandu",
     });
 
     newsSource.innerHTML = `${article.source.name} . ${date}`;
@@ -52,10 +57,38 @@ function fillDataCard(cardClone, article) {
 }
 
 
-const ipl = document.getElementById("ipl");
+let curSelectedNav = null;
+const categoryLinks = document.querySelectorAll(".category-link");
 
-ipl.addEventListener("click", (e) => {
-    e.preventDefault(); // Prevents page reload due to <a href="#">
-    fetchNews(id);   // Fetch IPL-related news
+categoryLinks.forEach(link => {
+  link.addEventListener("click", (e) => {
+    e.preventDefault(); // Prevent default anchor behavior
+    const query = link.getAttribute("data-query");
+    fetchNews(query);
+
+    // Remove style from previous selection
+    if (curSelectedNav) {
+      curSelectedNav.classList.toggle("text-[var(--accent-color)]");
+    }
+
+    // Add style to current clicked nav
+    curSelectedNav = link;
+    curSelectedNav.classList.toggle("text-[var(--accent-color)]");
+    searchText.value= "";
+  });
 });
 
+
+
+const searchButton = document.getElementById("searchButton");
+const searchText = document.getElementById("searchText");
+
+searchButton.addEventListener("click", () => {
+    const query = searchText.value;
+    if (!query) {
+        return;
+    }
+    fetchNews(query);
+    curSelectedNav?.classList.toggle("text-[var(--accent-color)]");
+    curSelectedNav = null;
+});

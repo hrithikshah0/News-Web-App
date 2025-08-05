@@ -350,8 +350,26 @@
     --tw-font-weight: var(--font-weight-semibold);
     font-weight: var(--font-weight-semibold);
   }
+  .text-\[\(--accent-color\)\] {
+    color: (--accent-color);
+  }
+  .text-\[blue\] {
+    color: blue;
+  }
   .text-\[rem\] {
     color: rem;
+  }
+  .text-\[var\(\)\] {
+    color: var();
+  }
+  .text-\[var\(--\)\] {
+    color: var(--);
+  }
+  .text-\[var\(--accent-color\)\] {
+    color: var(--accent-color);
+  }
+  .text-\[var\] {
+    color: var;
   }
   .text-white {
     color: var(--color-white);
